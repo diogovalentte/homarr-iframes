@@ -6,8 +6,6 @@ import (
 	"io"
 	"net/http"
 	"strings"
-
-	"github.com/diogovalentte/homarr-iframes/src/config"
 )
 
 var (
@@ -41,9 +39,7 @@ func (c *Cinemark) GetOnDisplayByTheater(theaterIDs []int, limit int, limitProvi
 				}
 
 				coverImgURL := ""
-				if len(movie.Assets) == 0 {
-					coverImgURL = config.DefaultBackgroundImageURL
-				} else {
+				if len(movie.Assets) > 0 {
 					coverImgURL = movie.Assets[0].URL
 				}
 

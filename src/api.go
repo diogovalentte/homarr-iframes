@@ -7,6 +7,7 @@ import (
 	ginSwagger "github.com/swaggo/gin-swagger"
 
 	docs "github.com/diogovalentte/homarr-iframes/docs"
+	"github.com/diogovalentte/homarr-iframes/src/assets"
 	"github.com/diogovalentte/homarr-iframes/src/routes"
 )
 
@@ -30,6 +31,7 @@ func SetupRouter() *gin.Engine {
 		routes.HashRoutes(v1)
 	}
 
+	v1.StaticFS("/assets", assets.FS())
 	v1.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerfiles.Handler))
 
 	return router

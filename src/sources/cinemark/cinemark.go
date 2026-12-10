@@ -15,7 +15,11 @@ import (
 	"github.com/diogovalentte/homarr-iframes/src/sources"
 )
 
-var backgroundImageURL = "https://static.vecteezy.com/system/resources/previews/025/470/292/large_2x/background-image-date-at-the-cinema-popcorn-ai-generated-photo.jpeg"
+// defaultCoverURL returns the embedded Cinemark cover for the theme.
+// It's relative to /v1/iframe/cinemark, so it works behind a path prefix.
+func defaultCoverURL(theme string) string {
+	return "../assets/cinemark/cover-" + theme + ".jpg"
+}
 
 type Cinemark struct{}
 
@@ -80,7 +84,7 @@ func (Cinemark) GetiFrame(c *gin.Context) {
 		if apiURL != "" {
 			apiURLPath = apiURL + "/v1/hash/cinemark?limit=" + strconv.Itoa(limit) + "&theaterIds=" + theaterIDsStr
 		}
-		html = sources.GetBaseNothingToShowiFrame(theme, backgroundImageURL, "center", "cover", "brightness(0.3)", apiURLPath)
+		html = sources.GetBaseNothingToShowiFrame(theme, defaultCoverURL(theme), "center", "cover", "brightness(0.3)", apiURLPath)
 	} else {
 		html, err = getMoviesiFrame(movies, theme, apiURL, limit, theaterIDsStr)
 		if err != nil {
@@ -311,6 +315,12 @@ func getMoviesiFrame(movies []Movie, theme, apiURL string, limit int, theaterIDs
 </body>
 </html>
     `
+	for i := range movies {
+		if movies[i].CoverImgURL == "" {
+			movies[i].CoverImgURL = defaultCoverURL(theme)
+		}
+	}
+
 	// Homarr theme
 	scrollbarThumbBackgroundColor := "#d1dbe3"
 	scrollbarTrackBackgroundColor := "#ffffff"
@@ -325,7 +335,7 @@ func getMoviesiFrame(movies []Movie, theme, apiURL string, limit int, theaterIDs
 		APIURL:                        apiURL,
 		APILimit:                      limit,
 		TheaterID:                     theaterIDs,
-		BackgroundImageURL:            backgroundImageURL,
+		BackgroundImageURL:            defaultCoverURL(theme),
 		ScrollbarThumbBackgroundColor: scrollbarThumbBackgroundColor,
 		ScrollbarTrackBackgroundColor: scrollbarTrackBackgroundColor,
 	}
