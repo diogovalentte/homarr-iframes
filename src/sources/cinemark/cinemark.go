@@ -286,11 +286,12 @@ func getMoviesiFrame(movies []Movie, theme, apiURL string, limit int, theaterIDs
 {{ range .Movies }}
         <div class="movies-container">
 
-            <div class="background-image" style="background-image: url('{{ .CoverImgURL }}');"></div>
+            <div class="background-image" style="background-image: url('{{ .CoverImgURL }}'), url('{{ $.BackgroundImageURL }}');"></div>
 
             <img
                 class="movie-cover"
                 src="{{ .CoverImgURL }}"
+                onerror="this.onerror=null;this.src={{ $.BackgroundImageURL }};"
                 alt="Movie Cover"
             />
 
